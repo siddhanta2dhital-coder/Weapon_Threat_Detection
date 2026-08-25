@@ -1,41 +1,90 @@
-🔍 Weapon Threat Detection
+Weapon Threat Detection
 
 A customized image annotation tool based on LabelImg
-, adapted for preparing datasets for a weapon threat detection project.
+, adapted for preparing image datasets for a weapon-threat detection project.
 
-This project provides a graphical interface for annotating images with bounding boxes and predefined object classes.
+The project provides an easy-to-use graphical interface for annotating images and supports a custom set of object classes relevant to the detection task.
 
-🎯 Project Classes
+Classes
 
-The current dataset annotation classes are:
+The current annotation classes are:
 
-Class	Description
-handgun	Handgun/firearm object
-knife	Knife or bladed object
-purse	Purse/bag object
-smartphone	Smartphone/mobile device
+handgun
+knife
+purse
+smartphone
 
-The classes are defined in:
+These classes are configured in:
 
 data/predefined_classes.txt
 
-✨ Features
-🖼️ Graphical image annotation
-📦 Bounding-box annotations
-🎯 Custom predefined classes
-🤖 YOLO annotation format support
-📄 Pascal VOC annotation format support
-🐍 Python-based application
-🖥️ PyQt5 graphical interface
-📊 Dataset preparation for object detection
-🛠️ Technology Stack
+Features
+Graphical image annotation interface
+Bounding-box annotation
+Custom object classes for the weapon-threat detection dataset
+YOLO/Pascal VOC annotation support inherited from LabelImg
+Python-based desktop application
+Custom dependency configuration
+Tech Stack
 Python
 PyQt5
 lxml
 LabelImg
-YOLO
-Pascal VOC
-📁 Project Structure
+YOLO/Pascal VOC annotation formats
+Installation
+1. Clone the repository
+git clone https://github.com/siddhanta2dhital-coder/Weapon_Threat_Detection.git
+cd Weapon_Threat_Detection
+
+2. Create a virtual environment
+
+macOS/Linux:
+
+python3 -m venv myenv
+source myenv/bin/activate
+
+
+Windows:
+
+python -m venv myenv
+myenv\Scripts\activate
+
+3. Install dependencies
+pip install -r requirements/requirements.txt
+
+
+If the requirements.txt file is not found, check the requirements directory and make sure you are running the command from the project root.
+
+Running the Application
+
+From the project directory:
+
+python labelImg.py
+
+
+If your system requires the Python 3 command:
+
+python3 labelImg.py
+
+
+The LabelImg graphical interface should open.
+
+Using the Annotation Tool
+Open the application.
+Select the directory containing your images.
+Select the output/annotation directory.
+Choose the appropriate annotation format.
+Draw bounding boxes around objects.
+Assign one of the configured classes:
+handgun
+knife
+purse
+smartphone
+Save the annotations.
+
+The resulting annotations can then be used as part of a dataset preparation pipeline for an object-detection model.
+
+Project Structure
 Weapon_Threat_Detection/
 │
 ├── data/
@@ -43,7 +92,6 @@ Weapon_Threat_Detection/
 │
 ├── demo/
 ├── libs/
-├── readme/
 ├── requirements/
 │   └── requirements.txt
 ├── resources/
@@ -53,139 +101,42 @@ Weapon_Threat_Detection/
 ├── labelImg.py
 ├── setup.py
 ├── setup.cfg
-├── resources.qrc
-├── LICENSE
-└── README.md
+├── README.md
+└── LICENSE
 
-🚀 Installation
-1. Clone the repository
-git clone https://github.com/siddhanta2dhital-coder/Weapon_Threat_Detection.git
-cd Weapon_Threat_Detection
+Dataset Preparation
 
-2. Create a virtual environment
-macOS / Linux
-python3 -m venv myenv
-source myenv/bin/activate
+This repository focuses primarily on the image annotation stage of the weapon-threat detection pipeline.
 
-Windows
-python -m venv myenv
-myenv\Scripts\activate
+The annotated images can subsequently be used to train an object-detection model.
 
-3. Install dependencies
-pip install -r requirements/requirements.txt
-
-▶️ Running the Application
-
-Run:
-
-python labelImg.py
-
-
-On systems where Python 3 is explicitly configured as python3:
-
-python3 labelImg.py
-
-
-The LabelImg graphical interface should open.
-
-🏷️ Image Annotation
-
-The annotation workflow is:
-
-Input Images
-     │
-     ▼
-Open Image Directory
-     │
-     ▼
-Draw Bounding Boxes
-     │
-     ▼
-Assign Object Class
-     │
-     ▼
-Save Annotation
-     │
-     ▼
-Training Dataset
-
-
-For the current project, the predefined classes are:
-
-handgun
-knife
-purse
-smartphone
-
-🤖 YOLO Annotation
-
-To prepare annotations for YOLO:
-
-Open the application.
-Open your image directory.
-Select the YOLO annotation format.
-Create bounding boxes around objects.
-Assign the appropriate class.
-Save the annotations.
-
-The generated annotation files can then be used as part of an object-detection dataset.
-
-📊 Dataset Preparation
-
-This repository focuses on the annotation and dataset preparation stage of the weapon threat detection pipeline.
-
-A typical machine-learning workflow is:
+A typical workflow is:
 
 Images
-   │
-   ▼
+   ↓
 Image Annotation
-   │
-   ▼
+   ↓
 Bounding Boxes + Class Labels
-   │
-   ▼
+   ↓
 Dataset Preparation
-   │
-   ▼
+   ↓
 Model Training
-   │
-   ▼
-Object Detection
-   │
-   ▼
+   ↓
 Weapon Threat Detection
 
-🔮 Future Improvements
+Future Improvements
 
-Planned or possible improvements include:
+Potential future improvements include:
 
- Add additional threat-related classes
- Integrate YOLO model training
- Add automated dataset conversion
- Add dataset validation
- Add model inference
- Add real-time camera detection
- Add detection confidence visualization
- Add evaluation metrics
- Improve the user interface for the detection workflow
-📸 Screenshots
-
-Add screenshots of the annotation interface here.
-
-For example:
-
-screenshots/
-├── annotation-interface.png
-├── handgun-annotation.png
-└── dataset-example.png
-
-
-Then they can be displayed in the README using:
-
-![Annotation Interface](screenshots/annotation-interface.png)
-
-📚 Based On LabelImg
+Add additional threat-related classes
+Integrate an automated dataset conversion pipeline
+Add dataset validation tools
+Integrate YOLO training
+Add model inference functionality
+Add real-time camera detection
+Improve the user interface for the specific detection workflow
+Add evaluation metrics and testing utilities
+Attribution
 
 This project is based on LabelImg, an open-source graphical image annotation tool.
 
@@ -193,19 +144,10 @@ Original project:
 
 https://github.com/HumanSignal/labelImg
 
-The original project and its license information are retained in this repository.
+The original project's license and attribution information are retained in this repository.
 
-This repository contains customizations for the Weapon Threat Detection dataset annotation workflow.
+This repository contains customizations made for the Weapon Threat Detection dataset annotation workflow.
 
-📄 License
+License
 
-This project retains the applicable license from the original LabelImg project.
-
-See LICENSE for details.
-
-👨‍💻 Author
-
-Siddhanta Dhital
-
-GitHub:
-https://github.com/siddhanta2dhital-coder
+See the LICENSE file for the applicable license information.
