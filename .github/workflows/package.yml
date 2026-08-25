@@ -2,7 +2,7 @@ name: Package
 on: [push, pull_request]
 
 jobs:
-  package-macos:
+    package-macos:
     runs-on: macos-latest
     env:
       PIPENV_VENV_IN_PROJECT: 1
@@ -11,16 +11,18 @@ jobs:
       - uses: actions/checkout@v3
       - name: Setup Python Environment
         run: |
-          pip3 install pipenv
-          pipenv install pyqt5 lxml
-          pipenv run pip install pyqt5==5.15.6 lxml
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install pipenv
+          .venv/bin/pipenv install pyqt5 lxml
+          .venv/bin/pipenv run pip install pyqt5==5.15.6 lxml
       - name: Build LabelImg
         run: |
-          pipenv run make qt5py3
+          .venv/bin/pipenv run make qt5py3
           rm -rf build dist
       - name: Package LabelImg
         run: |
-          pipenv run python setup.py py2app
+          .venv/bin/pipenv run python setup.py py2app
           open dist/labelImg.app
       - name: Archive macOS app
         run: |
@@ -30,6 +32,7 @@ jobs:
         with:
           name: macOS artifact
           path: dist/labelImg.tgz
+
   package-windows:
     runs-on: windows-latest
     steps:
